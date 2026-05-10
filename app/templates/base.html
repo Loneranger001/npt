@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Congressional Trades{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://unpkg.com/htmx.org@1.9.12" defer></script>
+</head>
+<body>
+  <main class="container">
+    <nav>
+      <ul>
+        <li><strong><a href="/">npt</a></strong></li>
+      </ul>
+      <ul>
+        <li><small>US Congress stock trade disclosures (STOCK Act PTRs)</small></li>
+      </ul>
+    </nav>
+    {% block content %}{% endblock %}
+    <footer>
+      <small>
+        Data: members of Congress must publicly disclose securities trades within 45 days
+        under the STOCK Act of 2012. Sources:
+        <a href="https://disclosures-clerk.house.gov/FinancialDisclosure">House clerk</a>,
+        <a href="https://efdsearch.senate.gov/search/">Senate EFD</a>.
+        {% if last_ingest %}<br>Last refresh: {{ last_ingest }}{% endif %}
+      </small>
+    </footer>
+  </main>
+</body>
+</html>

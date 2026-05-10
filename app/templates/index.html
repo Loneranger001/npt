@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Recent trades</h2>
+
+<form id="filters"
+      hx-get="/"
+      hx-trigger="change, keyup changed delay:400ms from:input[name=member], keyup changed delay:400ms from:input[name=ticker]"
+      hx-target="#trades-table tbody"
+      hx-select="#trades-table tbody"
+      hx-swap="outerHTML"
+      hx-push-url="true">
+  <div class="grid">
+    <label>Chamber
+      <select name="chamber">
+        <option value=""        {% if not filters.chamber %}selected{% endif %}>All</option>
+        <option value="house"   {% if filters.chamber == 'house' %}selected{% endif %}>House</option>
+        <option value="senate"  {% if filters.chamber == 'senate' %}selected{% endif %}>Senate</option>
+      </select>
+    </label>
+    <label>Type
+      <select name="type">
+        <option value=""          {% if not filters.type %}selected{% endif %}>All</option>
+        <option value="purchase"  {% if filters.type == 'purchase' %}selected{% endif %}>Purchase</option>
+        <option value="sale"      {% if filters.type == 'sale' %}selected{% endif %}>Sale</option>
+        <option value="exchange"  {% if filters.type == 'exchange' %}selected{% endif %}>Exchange</option>
+      </select>
+    </label>
+    <label>Member
+      <input name="member" type="text" placeholder="e.g. pelosi" value="{{ filters.member }}">
+    </label>
+    <label>Ticker
+      <input name="ticker" type="text" placeholder="e.g. NVDA" value="{{ filters.ticker }}">
+    </label>
+  </div>
+  <div class="grid">
+    <label>From <input name="date_from" type="date" value="{{ filters.date_from }}"></label>
+    <label>To   <input name="date_to"   type="date" value="{{ filters.date_to }}"></label>
+  </div>
+</form>
+
+<p><small>{{ total }} trade{{ '' if total == 1 else 's' }} match.</small></p>
+
+<table id="trades-table">
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Member</th>
+      <th>Chamber</th>
+      <th>Ticker</th>
+      <th>Type</th>
+      <th>Amount</th>
+      <th>Asset</th>
+    </tr>
+  </thead>
+  {% include "partials/trades_rows.html" %}
+</table>
+{% endblock %}

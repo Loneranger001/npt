@@ -1,0 +1,23 @@
+<tbody>
+  {% if not trades %}
+    <tr><td colspan="7"><em>No trades match these filters.</em></td></tr>
+  {% endif %}
+  {% for t in trades %}
+  <tr>
+    <td>{{ t.transaction_date or '—' }}</td>
+    <td><a href="/members/{{ t.member_slug }}">{{ t.representative }}</a></td>
+    <td>{{ t.chamber|capitalize }}</td>
+    <td>
+      {% if t.ticker %}<a href="/tickers/{{ t.ticker }}"><strong>{{ t.ticker }}</strong></a>
+      {% else %}—{% endif %}
+    </td>
+    <td>
+      {% if t.type == 'purchase' %}<span class="tag tag-buy">Buy</span>
+      {% elif t.type == 'sale' %}<span class="tag tag-sell">Sell</span>
+      {% else %}{{ t.type or '—' }}{% endif %}
+    </td>
+    <td>{{ t|amount }}</td>
+    <td><small>{{ t.asset_description or '—' }}</small></td>
+  </tr>
+  {% endfor %}
+</tbody>

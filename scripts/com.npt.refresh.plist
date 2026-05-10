@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  macOS launchd job: refresh trades daily at 06:00 local time.
+
+  To enable:
+      cp scripts/com.npt.refresh.plist ~/Library/LaunchAgents/
+      # edit the two paths below to match your machine, then:
+      launchctl load ~/Library/LaunchAgents/com.npt.refresh.plist
+
+  To disable:
+      launchctl unload ~/Library/LaunchAgents/com.npt.refresh.plist
+-->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.npt.refresh</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/ABSOLUTE/PATH/TO/npt/.venv/bin/python</string>
+        <string>/ABSOLUTE/PATH/TO/npt/scripts/refresh_data.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/ABSOLUTE/PATH/TO/npt</string>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>6</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/npt-refresh.out</string>
+    <key>StandardErrorPath</key>
+    <string>/tmp/npt-refresh.err</string>
+
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>

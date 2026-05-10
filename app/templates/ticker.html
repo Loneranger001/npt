@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ symbol }} – npt{% endblock %}
+
+{% block content %}
+<hgroup>
+  <h2>{{ symbol }}</h2>
+  <p>{{ trades|length }} disclosed trade{{ '' if trades|length == 1 else 's' }} from members of Congress</p>
+</hgroup>
+
+<table>
+  <thead>
+    <tr><th>Date</th><th>Member</th><th>Chamber</th><th>Type</th><th>Amount</th></tr>
+  </thead>
+  <tbody>
+    {% for t in trades %}
+    <tr>
+      <td>{{ t.transaction_date or '—' }}</td>
+      <td><a href="/members/{{ t.member_slug }}">{{ t.representative }}</a></td>
+      <td>{{ t.chamber|capitalize }}</td>
+      <td>
+        {% if t.type == 'purchase' %}<span class="tag tag-buy">Buy</span>
+        {% elif t.type == 'sale' %}<span class="tag tag-sell">Sell</span>
+        {% else %}{{ t.type or '—' }}{% endif %}
+      </td>
+      <td>{{ t|amount }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p><a href="/">&larr; back to all trades</a></p>
+{% endblock %}

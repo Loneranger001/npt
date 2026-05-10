@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ summary.representative }} – npt{% endblock %}
+
+{% block content %}
+<hgroup>
+  <h2>{{ summary.representative }}</h2>
+  <p>{{ summary.chamber|capitalize }} · {{ summary.trade_count }} disclosed trade{{ '' if summary.trade_count == 1 else 's' }}</p>
+</hgroup>
+
+<div class="grid">
+  <article><strong>{{ summary.purchases }}</strong><br><small>purchases</small></article>
+  <article><strong>{{ summary.sales }}</strong><br><small>sales</small></article>
+  <article>
+    <strong>${{ '{:,.0f}'.format((summary.midpoint_cents or 0) / 100) }}</strong><br>
+    <small>midpoint $ traded (sum of bucket midpoints)</small>
+  </article>
+</div>
+
+<h3>Trades</h3>
+<table>
+  <thead>
+    <tr><th>Date</th><th>Ticker</th><th>Type</th><th>Amount</th><th>Asset</th></tr>
+  </thead>
+  <tbody>
+    {% for t in trades %}
+    <tr>
+      <td>{{ t.transaction_date or '—' }}</td>
+      <td>{% if t.ticker %}<a href="/tickers/{{ t.ticker }}"><strong>{{ t.ticker }}</strong></a>{% else %}—{% endif %}</td>
+      <td>
+        {% if t.type == 'purchase' %}<span class="tag tag-buy">Buy</span>
+        {% elif t.type == 'sale' %}<span class="tag tag-sell">Sell</span>
+        {% else %}{{ t.type or '—' }}{% endif %}
+      </td>
+      <td>{{ t|amount }}</td>
+      <td><small>{{ t.asset_description or '—' }}</small></td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p><a href="/">&larr; back to all trades</a></p>
+{% endblock %}
